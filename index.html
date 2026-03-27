@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigChange | Logic Contract Services – Meeting Summary</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bc-navy: #0D1B4B;
+    --bc-navy-mid: #1A2D6B;
+    --bc-blue: #1E40C8;
+    --bc-sky: #3A8BFF;
+    --bc-light: #F4F6FB;
+    --bc-white: #ffffff;
+    --bc-border: rgba(13,27,75,0.10);
+    --bc-subtle: #5A6585;
+    --bc-accent: #E8EDF9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bc-light);
+    color: var(--bc-navy);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .header {
+    background: var(--bc-navy);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(58,139,255,0.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(30,64,200,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 36px 40px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .bc-wordmark {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+  .bc-wordmark span:first-child { color: white; }
+  .bc-wordmark span:last-child { color: var(--bc-sky); }
+  .header-meta { text-align: right; }
+  .header-meta .date {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .header-meta .ref { font-size: 12px; color: rgba(255,255,255,0.5); }
+  .header-title-block {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 44px 40px 52px;
+  }
+  .header-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--bc-sky);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .header-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 18px; height: 2px;
+    background: var(--bc-sky);
+    border-radius: 2px;
+  }
+  .header-h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    color: white;
+    font-weight: 700;
+    line-height: 1.18;
+    margin-bottom: 18px;
+    letter-spacing: -0.5px;
+  }
+  .header-h1 .highlight { color: var(--bc-sky); }
+  .header-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    max-width: 540px;
+    line-height: 1.7;
+  }
+
+  .stat-bar { background: var(--bc-blue); }
+  .stat-bar-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 16px 40px;
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .stat-item {
+    flex: 1;
+    min-width: 140px;
+    padding-right: 20px;
+    margin-right: 20px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .stat-item:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+  .stat-num { font-size: 18px; font-weight: 700; color: white; line-height: 1.2; }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.6); }
+
+  .main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 52px 40px 80px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bc-blue);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--bc-border);
+    max-width: 50px;
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 56px;
+  }
+  @media (max-width: 560px) { .intro-grid { grid-template-columns: 1fr; } }
+  .intro-card {
+    background: white;
+    border: 1px solid var(--bc-border);
+    border-radius: 12px;
+    padding: 20px 22px 20px 26px;
+    position: relative;
+    overflow: hidden;
+  }
+  .intro-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--bc-blue);
+    border-radius: 12px 0 0 12px;
+  }
+  .intro-card-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bc-subtle);
+    margin-bottom: 8px;
+  }
+  .intro-card-value .name {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--bc-navy);
+    margin-bottom: 2px;
+    letter-spacing: -0.2px;
+  }
+  .intro-card-value .role { font-size: 13px; color: var(--bc-subtle); }
+
+  .problems-section { margin-bottom: 56px; }
+  .problems-intro {
+    font-size: 15px;
+    color: var(--bc-subtle);
+    margin-bottom: 22px;
+    line-height: 1.65;
+  }
+  .problem-list { display: flex; flex-direction: column; gap: 10px; }
+  .problem-item {
+    background: white;
+    border: 1px solid var(--bc-border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .problem-item:hover {
+    box-shadow: 0 4px 18px rgba(13,27,75,0.08);
+    border-color: rgba(30,64,200,0.2);
+  }
+  .problem-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: var(--bc-accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .problem-title { font-size: 14px; font-weight: 600; color: var(--bc-navy); margin-bottom: 3px; }
+  .problem-desc { font-size: 13.5px; color: var(--bc-subtle); line-height: 1.6; }
+
+  .features-section { margin-bottom: 56px; }
+  .features-intro { font-size: 15px; color: var(--bc-subtle); margin-bottom: 28px; line-height: 1.65; }
+
+  .tab-nav {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--bc-border);
+    margin-bottom: 20px;
+  }
+  .tab-btn {
+    padding: 9px 14px;
+    border-radius: 8px 8px 0 0;
+    border: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--bc-subtle);
+    cursor: pointer;
+    transition: all 0.15s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--bc-navy); background: var(--bc-accent); }
+  .tab-btn.active {
+    color: var(--bc-blue);
+    border-bottom-color: var(--bc-blue);
+    background: rgba(30,64,200,0.05);
+    font-weight: 600;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .feature-card {
+    background: white;
+    border: 1px solid var(--bc-border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .feature-header {
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid var(--bc-border);
+    display: flex; align-items: center; gap: 14px;
+    background: linear-gradient(135deg, var(--bc-accent) 0%, white 60%);
+  }
+  .feature-icon-lg {
+    width: 46px; height: 46px;
+    background: var(--bc-blue);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .feature-title { font-size: 18px; font-weight: 700; color: var(--bc-navy); letter-spacing: -0.2px; margin-bottom: 3px; }
+  .feature-subtitle { font-size: 13px; color: var(--bc-subtle); }
+  .feature-body { padding: 24px 28px; }
+  .feature-benefits { display: flex; flex-direction: column; gap: 14px; }
+  .benefit-row { display: flex; align-items: flex-start; gap: 12px; }
+  .benefit-dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--bc-blue);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .benefit-dot svg { width: 10px; height: 10px; }
+  .benefit-text { font-size: 14px; color: var(--bc-navy); line-height: 1.65; }
+  .benefit-text strong { font-weight: 600; }
+
+  /* CASE STUDIES */
+  .casestudies-section { margin-bottom: 56px; }
+  .casestudies-intro { font-size: 15px; color: var(--bc-subtle); margin-bottom: 24px; line-height: 1.65; }
+  .case-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 600px) { .case-grid { grid-template-columns: 1fr; } }
+  .case-card {
+    background: white;
+    border: 1px solid var(--bc-border);
+    border-radius: 14px;
+    padding: 26px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s, border-color 0.2s, transform 0.18s;
+    position: relative;
+    overflow: hidden;
+  }
+  .case-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--bc-blue), var(--bc-sky));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s;
+  }
+  .case-card:hover {
+    box-shadow: 0 6px 24px rgba(13,27,75,0.10);
+    border-color: rgba(30,64,200,0.25);
+    transform: translateY(-2px);
+  }
+  .case-card:hover::after { transform: scaleX(1); }
+  .case-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bc-blue);
+    background: var(--bc-accent);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    width: fit-content;
+  }
+  .case-company { font-size: 17px; font-weight: 700; color: var(--bc-navy); margin-bottom: 8px; letter-spacing: -0.2px; line-height: 1.2; }
+  .case-desc { font-size: 13.5px; color: var(--bc-subtle); line-height: 1.6; flex: 1; margin-bottom: 18px; }
+  .case-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bc-blue);
+  }
+  .case-link svg { width: 14px; height: 14px; transition: transform 0.15s; }
+  .case-card:hover .case-link svg { transform: translateX(3px); }
+
+  /* RECORDING */
+  .recording-section { margin-bottom: 56px; }
+  .recording-card {
+    background: white;
+    border: 1px solid var(--bc-border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .recording-icon {
+    width: 52px; height: 52px;
+    background: var(--bc-blue);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .recording-icon svg { width: 20px; height: 20px; fill: white; }
+  .recording-text { flex: 1; min-width: 200px; }
+  .recording-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bc-subtle); margin-bottom: 4px; }
+  .recording-title { font-size: 18px; font-weight: 700; color: var(--bc-navy); margin-bottom: 4px; letter-spacing: -0.2px; }
+  .recording-desc { font-size: 13px; color: var(--bc-subtle); }
+  .recording-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bc-blue);
+    color: white;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 13px 22px;
+    border-radius: 10px;
+    transition: background 0.18s, transform 0.15s;
+    flex-shrink: 0;
+  }
+  .recording-btn:hover { background: var(--bc-navy); transform: translateY(-1px); }
+  .recording-btn svg { width: 14px; height: 14px; fill: white; }
+
+  /* NEXT STEPS */
+  .nextsteps-section { margin-bottom: 56px; }
+  .nextsteps-card {
+    background: var(--bc-navy);
+    border-radius: 16px;
+    padding: 34px 38px;
+    position: relative;
+    overflow: hidden;
+  }
+  .nextsteps-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(58,139,255,0.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .nextsteps-title { font-size: 20px; font-weight: 700; color: white; margin-bottom: 22px; letter-spacing: -0.3px; }
+  .steps-list { display: flex; flex-direction: column; gap: 16px; }
+  .step-row { display: flex; align-items: flex-start; gap: 14px; }
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(58,139,255,0.45);
+    color: var(--bc-sky);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-text { font-size: 14px; color: rgba(255,255,255,0.68); line-height: 1.65; }
+  .step-text strong { color: white; font-weight: 600; }
+
+  /* FOOTER */
+  .contact-footer {
+    border-top: 1px solid var(--bc-border);
+    padding-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .contact-name { font-size: 18px; font-weight: 700; color: var(--bc-navy); margin-bottom: 3px; letter-spacing: -0.2px; }
+  .contact-role { font-size: 13px; color: var(--bc-subtle); margin-bottom: 10px; }
+  .contact-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .contact-link {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--bc-blue);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .contact-link:hover { text-decoration: underline; }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .d1 { animation-delay: 0.05s; }
+  .d2 { animation-delay: 0.12s; }
+  .d3 { animation-delay: 0.20s; }
+  .d4 { animation-delay: 0.28s; }
+  .d5 { animation-delay: 0.36s; }
+
+  @media (max-width: 600px) {
+    .header-inner, .header-title-block { padding-left: 22px; padding-right: 22px; }
+    .stat-bar-inner { padding: 14px 22px; }
+    .main { padding: 36px 20px 60px; }
+    .nextsteps-card { padding: 26px 22px; }
+    .recording-card { padding: 20px 18px; }
+    .contact-footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="bc-wordmark"><span>Big</span><span>Change</span></div>
+    <div class="header-meta">
+      <div class="date">27 March 2025</div>
+      <div class="ref">Meeting Summary</div>
+    </div>
+  </div>
+  <div class="header-title-block">
+    <div class="header-eyebrow">Discovery &amp; Demonstration</div>
+    <h1 class="header-h1">A smarter way to run<br><span class="highlight">Logic Contract Services</span></h1>
+    <p class="header-sub">Thank you for taking the time to meet with us today, Abbie and Pip. Below is a summary of what we discussed, the challenges we explored together, and the BigChange capabilities that could make a real difference to your business.</p>
+  </div>
+</div>
+
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item"><div class="stat-num">Save £5</div><div class="stat-label">for every £1 spent</div></div>
+    <div class="stat-item"><div class="stat-num">25%</div><div class="stat-label">less back-office admin</div></div>
+    <div class="stat-item"><div class="stat-num">11%</div><div class="stat-label">less drive time per job</div></div>
+    <div class="stat-item"><div class="stat-num">9.2%</div><div class="stat-label">less job duration on average</div></div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="section-label fade-in d1">Who Was in the Room</div>
+  <div class="intro-grid fade-in d1">
+    <div class="intro-card">
+      <div class="intro-card-label">Logic Contract Services</div>
+      <div class="intro-card-value"><span class="name">Abbie Jeakins</span><span class="role">Finance &amp; Systems Lead</span></div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-card-label">Logic Contract Services</div>
+      <div class="intro-card-value"><span class="name">Pip</span><span class="role">Help Desk Manager</span></div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-card-label">BigChange</div>
+      <div class="intro-card-value"><span class="name">Arab Ismail</span><span class="role">Account Executive</span></div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-card-label">BigChange</div>
+      <div class="intro-card-value"><span class="name">Roger Quinn</span><span class="role">Sales Engineer</span></div>
+    </div>
+  </div>
+
+  <div class="problems-section fade-in d2">
+    <div class="section-label">Your Current Challenges</div>
+    <p class="problems-intro">During our conversation you were open about the friction your current system creates day to day. These were the key pain points you raised:</p>
+    <div class="problem-list">
+      <div class="problem-item">
+        <div class="problem-icon">🐌</div>
+        <div><div class="problem-title">A system that can't keep up with your growth</div><div class="problem-desc">Construct Cloud was manageable when the business was smaller. As Logic Contract Services has grown, it has become slow, clunky, and a bottleneck rather than an enabler. You described feeling like the system is actively slowing you down.</div></div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">🔌</div>
+        <div><div class="problem-title">Poor integrations across the board</div><div class="problem-desc">The current system doesn't integrate meaningfully with anything. Even the Sage 50 link is painful – you described posting as a drama in itself, made worse by the sheer volume of your transactions. Data lives in silos and never flows where it's needed automatically.</div></div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">📊</div>
+        <div><div class="problem-title">Reporting requires too much manual effort</div><div class="problem-desc">To understand how contracts are performing, you have to pull data from multiple places, stitch it into spreadsheets, and do the analysis manually. You want to see that information directly in the system, not spend time building it by hand.</div></div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">📋</div>
+        <div><div class="problem-title">Manual timesheets because the system can't handle them</div><div class="problem-desc">Timesheets are done entirely manually because the current system handles them poorly. This creates extra administrative work and a lack of visibility on where time is actually being spent.</div></div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">📱</div>
+        <div><div class="problem-title">A field app that only does the basics</div><div class="problem-desc">The current app handles a standard job submission – photos, signature, works carried out – but falls apart for anything more complex. Custom forms don't work well, the layout isn't engineer-friendly, and part-completion or return visits aren't well supported.</div></div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">📑</div>
+        <div><div class="problem-title">Quote templates that are rigid and hard to use</div><div class="problem-desc">Creating a professional, branded quote in Construct Cloud is difficult. Even basic personalisation such as adding a signatory name is tricky. Templates are inflexible and hard to make look good.</div></div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">🗂️</div>
+        <div><div class="problem-title">No real project management capability</div><div class="problem-desc">The system has no meaningful project management functionality. Projects are tracked externally, with everything else managed outside of it entirely.</div></div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">🚗</div>
+        <div><div class="problem-title">Vehicle tracking sitting outside the system</div><div class="problem-desc">Tracking runs through Northgate (your vehicle hire provider) rather than your operational platform, meaning it has no connection to your scheduling, jobs, or timesheets.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-section fade-in d3">
+    <div class="section-label">What We Showed You Today</div>
+    <p class="features-intro">We walked through the key areas of BigChange relevant to Logic Contract Services. Select each area below to explore what was covered and the benefits it would bring to your team.</p>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab(this,'tab-app')">Field App</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-scheduling')">Scheduling</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-crm')">CRM</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-tracking')">Tracking &amp; Fleet</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-reporting')">Reporting</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-projects')">Projects</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-finance')">Finance &amp; Sage</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-alerts')">Alerts</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-app">
+      <div class="feature-card">
+        <div class="feature-header"><div class="feature-icon-lg">📱</div><div><div class="feature-title">Engineer Mobile App</div><div class="feature-subtitle">Simple by design. Powerful in practice.</div></div></div>
+        <div class="feature-body"><div class="feature-benefits">
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Large, clear buttons</strong> – designed to be easy for engineers who aren't from an admin background. Available on iOS and Android, portrait or landscape.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Full job information on-device</strong> – site notes, access instructions, gate codes, contact details, site history, and past photos all accessible before the engineer arrives on site.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Unscheduled jobs tab</strong> – engineers see nearby outstanding work based on GPS location and can self-allocate when they finish a job early, removing the need to call the office.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Custom forms and worksheets</strong> – fully configurable job sheets that go far beyond a basic signature and photo. Every job type can have its own structured worksheet built around your requirements.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Office updates are instant</strong> – any change made in the back-office is reflected on the engineer's device in real time. No lag, no manual communication required.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>In-app messaging with pre-set responses</strong> – send questions to engineers with selectable reply options to get fast, structured answers without phone calls.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Timesheets, expenses, and absence requests</strong> – all managed directly from the app. Engineers log start/end of day, photograph receipts, and request holiday. You approve from the office and the schedule updates automatically.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Separate subcontractor app</strong> – a simplified version for your subbies. They only see the jobs assigned to them, keeping your data secure and the experience relevant to their role.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-scheduling">
+      <div class="feature-card">
+        <div class="feature-header"><div class="feature-icon-lg">📅</div><div><div class="feature-title">Scheduling &amp; Diary Management</div><div class="feature-subtitle">Intelligent dispatch across 20–30 engineers.</div></div></div>
+        <div class="feature-body"><div class="feature-benefits">
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Daily, weekly, monthly and list views</strong> – see your operation in whatever format suits. Filter by engineer, skillset, or job type to cut through the noise.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Scheduling Assistant</strong> – scans your available engineers, filters by required skillset or certification, and recommends who to send based on proximity, availability, and travel time.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Drag-and-drop rescheduling</strong> – move jobs between engineers or dates in seconds. The engineer is notified instantly. Emergency jobs can be moved to an unscheduled holding area and reassigned later.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Certification filtering</strong> – creating a job that requires Gas Safe? The diary automatically shows only engineers who hold that certification. You're never at risk of sending the wrong person.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>PPM clash detection</strong> – when logging a reactive job, the system checks if a planned PPM is due at the same site within the next 31 days. You can combine visits to save cost and travel.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Access hour enforcement</strong> – if a client site can only be visited after 3pm, this is logged once against the customer record and the scheduling assistant will flag it automatically.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-crm">
+      <div class="feature-card">
+        <div class="feature-header"><div class="feature-icon-lg">🏢</div><div><div class="feature-title">CRM &amp; Customer Records</div><div class="feature-subtitle">One place for everything related to your clients.</div></div></div>
+        <div class="feature-body"><div class="feature-benefits">
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Google-powered address lookup</strong> – search a business name and BigChange pulls through the address, phone number, and opening hours automatically. No manual data entry.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Parent/child billing relationships</strong> – carry out work at a property but route the invoice to a housing association head office. Ideal for how you operate with Sovereign, Aster, and Southampton University.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Site-specific notes and instructions</strong> – gate codes, parking locations, on-site contacts, and access instructions are stored once against the site and appear on every job created there.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Geo-fencing and satellite view</strong> – for large sites like universities or MOD estates, draw a geo-fenced area around contractor parking so engineers are directed to exactly the right spot.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Site-level document library</strong> – upload and attach documents to a site or job. Control visibility between office and engineers. Recurring site documents such as RAMS attach automatically to every job at that address.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>SLA tracking per customer</strong> – define response-time SLAs per client and BigChange tracks and reports on performance. Particularly relevant for housing association contracts where response times are contractually specified.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Client self-service booking portal</strong> – your customers can log reactive jobs directly into BigChange themselves, reducing inbound call volume to Pip's help desk team.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-tracking">
+      <div class="feature-card">
+        <div class="feature-header"><div class="feature-icon-lg">🗺️</div><div><div class="feature-title">Vehicle Tracking &amp; Fleet</div><div class="feature-subtitle">Bring tracking inside your operation, not alongside it.</div></div></div>
+        <div class="feature-body"><div class="feature-benefits">
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Native BigChange tracking</strong> – unlike your current Northgate tracking which sits entirely outside your CAFM system, BigChange tracking is built in. Journey data links directly to jobs, timesheets, and reporting.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Journey cost calculation</strong> – each journey is costed automatically based on the engineer's hourly rate and vehicle running costs. You can see exactly what a trip costs the business without manual calculation.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Timesheet cross-referencing</strong> – tracking data is automatically reconciled against logged timesheet data. The system flags discrepancies without you having to spot-check manually.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Driver behaviour scoring</strong> – daily driver scores based on speed, harsh braking, and other metrics. Useful for duty of care obligations and insurance purposes across your vehicle fleet.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>ETA alerts to customers</strong> – when an engineer sets off, a tracking link and/or ETA message can be sent to the customer automatically. No phone calls, no chasing.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Fleet record management</strong> – MOT dates, road tax, insurance expiry, service records, and documents all stored per vehicle. BigChange will remind you when anything is due for renewal.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Enforced vehicle checks</strong> – daily pre-start inspection checklists can be made mandatory before an engineer starts their day. Compliance is tracked automatically and any issues are flagged immediately.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-reporting">
+      <div class="feature-card">
+        <div class="feature-header"><div class="feature-icon-lg">📈</div><div><div class="feature-title">Reporting &amp; Dashboards</div><div class="feature-subtitle">See contract performance without building a single spreadsheet.</div></div></div>
+        <div class="feature-body"><div class="feature-benefits">
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Job profitability dashboards</strong> – see which job types generate the best margins, which customers are most profitable, and which engineers are generating the strongest return.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Revenue forecasting</strong> – view all upcoming scheduled work with associated cost, revenue, and margin. Instantly see whether any jobs are running at a loss before it becomes a problem.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Pre-built report library</strong> – a wide range of ready-made reports covering jobs, financials, engineers, fleet, and SLA performance. No configuration needed to get started.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Saved favourite views</strong> – any report or filtered view can be saved, named, and pinned. Different team members can have access to different views relevant to their role.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Engineer-level performance data</strong> – first-fix rates, average job duration, margin per engineer, and availability rates are all reportable. Useful for Pip's help desk team to identify patterns and manage workload effectively.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-projects">
+      <div class="feature-card">
+        <div class="feature-header"><div class="feature-icon-lg">🏗️</div><div><div class="feature-title">Project Management (Group Jobs)</div><div class="feature-subtitle">Structure multi-stage works from survey to final sign-off.</div></div></div>
+        <div class="feature-body"><div class="feature-benefits">
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Group jobs as project folders</strong> – a project is a container holding all related jobs, labour allocations, tasks, documents, and financials in one place. Covers everything from a two-week planned works programme to a six-month contract.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Labour allocation and stage planning</strong> – assign jobs within a project to specific engineers on specific dates. Placeholder tasks can be created and filled in as plans firm up.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Subcontractor management within projects</strong> – subcontractor visits (scaffolding, specialist trades) are logged within the same project folder. Failure reasons, access notes, and repeat visits are tracked against each task.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Project financial overview</strong> – planned revenue, plan costs, actual costs to date, and hours spent are all visible within the project summary. No spreadsheets required to understand project profitability at any stage.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Billing flexibility</strong> – the customer who commissioned the work and the entity that receives the invoice can be different. Relevant for your MOD and housing association frameworks where billing sits with a contract manager rather than the on-site contact.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-finance">
+      <div class="feature-card">
+        <div class="feature-header"><div class="feature-icon-lg">💷</div><div><div class="feature-title">Finance, Quoting &amp; Sage Integration</div><div class="feature-subtitle">Platinum Sage partner. Built for the way you bill.</div></div></div>
+        <div class="feature-body"><div class="feature-benefits">
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Platinum Sage 50 integration</strong> – invoices created in BigChange push directly to Sage 50 automatically, removing the manual posting process you currently deal with and the errors that come with it.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Schedule of rates and price catalogues</strong> – build catalogues of standard rates per client or job type. Line items are selected from the catalogue with cost and sale price pre-populated. Supports your mix of fixed rates, SOR codes, and bespoke quoted works.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Branded, professional quote templates</strong> – design templates with your logo and brand colours. These can look like a full proposal document. Electronic signature by the customer is supported.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Quote-to-job conversion</strong> – when a quote is accepted it converts directly into a job. All pricing, job details, and customer information carry across automatically, removing double entry.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Targeted financial communications</strong> – invoices go to the right person automatically. Abbie in finance receives all financial correspondence; site managers receive operational updates.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-alerts">
+      <div class="feature-card">
+        <div class="feature-header"><div class="feature-icon-lg">🔔</div><div><div class="feature-title">Automated Alerts &amp; Communications</div><div class="feature-subtitle">Remove the manual steps that eat your team's time.</div></div></div>
+        <div class="feature-body"><div class="feature-benefits">
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Job confirmation to customers</strong> – when a job is scheduled, an automatic email or SMS goes to the customer confirming the date and time. No manual step required from your office team.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Appointment reminders</strong> – automatically send the customer a reminder the night before an engineer visits. Reduces missed access and wasted travel.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Quote follow-ups</strong> – if a quote has been sent and not accepted after a set number of days, BigChange automatically sends a follow-up. Keeps your pipeline moving without manual chasing.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Congestion and location alerts</strong> – when a vehicle enters a specific zone such as the London Congestion Charge area, an automatic notification can be sent to the office for cost control and compliance.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Certification and expiry reminders</strong> – BigChange tracks engineer certifications and vehicle documents and alerts you before they expire, so nothing slips through the gaps with a large team in the field.</div></div>
+          <div class="benefit-row"><div class="benefit-dot"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="benefit-text"><strong>Fully configurable trigger rules</strong> – hundreds of trigger conditions available. We help you build the most impactful ones during implementation, and new alerts can be added at any time as your business evolves.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CASE STUDIES -->
+  <div class="casestudies-section fade-in d4">
+    <div class="section-label">FM Businesses Like Yours</div>
+    <p class="casestudies-intro">BigChange is trusted by facilities management and multi-trade businesses across the UK. Here are a few success stories from companies operating in similar environments to Logic Contract Services:</p>
+    <div class="case-grid">
+
+      <a href="https://www.bigchange.com/success-stories/kiwi-fm-uses-bigchange-for-make-strategic-decisions-for-sustainable-growth" target="_blank" class="case-card">
+        <div class="case-tag">FM &amp; Maintenance</div>
+        <div class="case-company">Kiwi FM</div>
+        <div class="case-desc">How Kiwi FM used BigChange to gain the real-time data and reporting they needed to make strategic decisions and drive sustainable growth across their operations.</div>
+        <div class="case-link">Read case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+      </a>
+
+      <a href="https://www.bigchange.com/success-stories/novex-fm-eyes-nationwide-expansion-with-bigchange" target="_blank" class="case-card">
+        <div class="case-tag">FM &amp; Maintenance</div>
+        <div class="case-company">Novex FM</div>
+        <div class="case-desc">Novex FM used BigChange as the operational backbone to support their plans for nationwide expansion, replacing manual processes and fragmented systems with a single connected platform.</div>
+        <div class="case-link">Read case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+      </a>
+
+      <a href="https://www.bigchange.com/success-stories/bigchange-facilitates-business-transformation-for-pinnacle-group" target="_blank" class="case-card">
+        <div class="case-tag">FM &amp; Property Services</div>
+        <div class="case-company">Pinnacle Group</div>
+        <div class="case-desc">Pinnacle Group, a major provider of FM and property services in the public sector, transformed their operations with BigChange, improving visibility, compliance, and customer service at scale.</div>
+        <div class="case-link">Read case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+      </a>
+
+      <a href="https://www.bigchange.com/success-stories/sherwoods-builds-a-business-case-for-a-bigchange-one-stop-management-system" target="_blank" class="case-card">
+        <div class="case-tag">Multi-Trade</div>
+        <div class="case-company">Sherwoods</div>
+        <div class="case-desc">Sherwoods built a compelling business case for replacing their existing systems with BigChange, moving to a single one-stop management platform to eliminate duplication and streamline every part of the operation.</div>
+        <div class="case-link">Read case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- RECORDING -->
+  <div class="recording-section fade-in d4">
+    <div class="section-label">Meeting Recording</div>
+    <div class="recording-card">
+      <div class="recording-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="recording-text">
+        <div class="recording-label">Full Recording Available</div>
+        <div class="recording-title">BigChange Demo – Logic Contract Services</div>
+        <div class="recording-desc">Re-watch the full session at your convenience and share with any colleagues who couldn't attend today.</div>
+      </div>
+      <a href="https://copilot.clari.com/guest/sharedCall/69c692b92ccab72ed8d763a1" target="_blank" class="recording-btn">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        Watch Recording
+      </a>
+    </div>
+  </div>
+
+  <!-- NEXT STEPS -->
+  <div class="nextsteps-section fade-in d5">
+    <div class="section-label" style="color: var(--bc-sky);">Next Steps</div>
+    <div class="nextsteps-card">
+      <div class="nextsteps-title">Where we go from here</div>
+      <div class="steps-list">
+        <div class="step-row">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Share with your team</strong> – we agreed it would be useful to get input from the wider team, including those who will use the system day to day. Feel free to share this document and the recording link with them ahead of our next meeting.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Second meeting booked: Thursday 16 April at 11:00am</strong> – we'll do a deeper dive into scheduling, walk through the full job creation and completion journey, and show you what invoicing looks like end to end.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Questions in the meantime?</strong> – reach out to Arab directly on the details below. If anything comes up after watching the recording or sharing with the team, don't hesitate to get in touch before 16 April.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT FOOTER -->
+  <div class="contact-footer fade-in d5">
+    <div>
+      <div class="contact-name">Arab Ismail</div>
+      <div class="contact-role">Account Executive, BigChange</div>
+      <div class="contact-links">
+        <a href="tel:07495560046" class="contact-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.0 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15z"/></svg>
+          07495 560046
+        </a>
+        <a href="mailto:arab.ismail@bigchange.com" class="contact-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          arab.ismail@bigchange.com
+        </a>
+      </div>
+    </div>
+    <div class="bc-wordmark" style="font-size: 20px; opacity: 0.65;"><span>Big</span><span>Change</span></div>
+  </div>
+
+</div>
+
+<script>
+  function switchTab(btn, panelId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(panelId).classList.add('active');
+  }
+</script>
+</body>
+</html>
